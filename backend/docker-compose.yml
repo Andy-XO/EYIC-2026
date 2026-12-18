@@ -1,0 +1,34 @@
+# Production-shaped local stack. Not needed for the demo: `uvicorn app.main:app`
+# against SQLite is enough to run the phones. This is here so the Postgres path
+# is reproducible rather than theoretical.
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: kc
+      POSTGRES_PASSWORD: kc
+      POSTGRES_DB: kabadichain
+    ports: ["5432:5432"]
+    volumes: ["kcdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kc -d kabadichain"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      KC_DATABASE_URL: postgresql+psycopg://kc:kc@db:5432/kabadichain
+      KC_ENVIRONMENT: production
+      # Generate a real one: python -c "import secrets;print(secrets.token_urlsafe(48))"
+      KC_JWT_SECRET: change-me-before-any-real-deployment
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["8000:8000"]
+    command: >
+      sh -c "alembic upgrade head && python seed.py &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+volumes:
+  kcdata:

@@ -1,0 +1,42 @@
+{
+  "name": "kabadichain-mobile",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "typecheck": "tsc -p tsconfig.check.json",
+    "build:protocol": "tsc src/protocol.ts --outDir .build --module nodenext --target es2022 --moduleResolution nodenext --skipLibCheck --strict",
+    "test:protocol": "npm run build:protocol && node scripts/protocol-test.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "^1.9.7",
+    "@noble/hashes": "^1.8.2",
+    "expo": "^58.1.4",
+    "expo-asset": "~58.0.21",
+    "expo-camera": "~58.0.15",
+    "expo-constants": "~58.0.16",
+    "expo-linking": "~58.0.17",
+    "expo-localization": "~58.0.5",
+    "expo-location": "~58.0.24",
+    "expo-router": "~58.1.1",
+    "expo-secure-store": "~58.0.4",
+    "expo-speech": "~58.0.4",
+    "expo-sqlite": "~58.0.19",
+    "expo-status-bar": "~58.0.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-get-random-values": "^2.1.0",
+    "react-native-qrcode-svg": "^6.3.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "^0.21.4"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  },
+  "private": true
+}

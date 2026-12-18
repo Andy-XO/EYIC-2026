@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "KabadiChain",
+    "slug": "kabadichain",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "kabadichain",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "android": {
+      "package": "in.kabadichain.app",
+      "permissions": [
+        "CAMERA",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#1F6F43"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermissionText": "KabadiChain uses the camera to photograph a lot and to read handover codes."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "KabadiChain records an approximate locality with each lot, rounded to about 11 metres."
+        }
+      ],
+      "expo-asset"
+    ],
+    "extra": {
+      "apiBaseUrl": "http://192.168.1.6:8000"
+    }
+  }
+}
